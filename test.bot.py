@@ -15,7 +15,19 @@ from better_profanity import profanity
 token = os.environ["DISCORD_TOKEN"]
 
 
-###############***Austin Bousquet script changes below:################################
+
+#Reads profanity module and adds a file with the custom ban word list
+CustomPrList = '/config/CustomProfanity.txt'
+
+with open(CustomPrList, "r", encoding="utf-8") as file:
+    banlist = [
+        Prof_words.strip()
+        for Prof_words in file.read().split(",")
+        if Prof_words.strip()
+    ]
+
+profanity.load_censor_words()
+profanity.add_censor_words(banlist)
 
 # variables for discord intents expressions
 # these instruct discord on what to recieve from the api requests
