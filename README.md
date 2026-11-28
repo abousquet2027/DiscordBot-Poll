@@ -1,23 +1,13 @@
-# Technical Project Proposal Template
+Polly the Polling Discord Bot
 
-This repository contains the required materials for submitting a project proposal
-for upper-level Computer Technology courses and Capstone projects.
+Basic instructions:
 
-## Purpose
-This proposal is used to:
-- Evaluate project fit and scope
-- Assess technical readiness
-- Approve or redirect project direction before implementation begins
+Copy files to a folder on your computer that you wish the bot to run from.
 
-## Instructions
-1. **Fork this repository** - please name it what you intend on naming your final project as **this will be your project repository**.  You can make this private if you'd like, but you'll need to invite at least myself to it.
-3. Complete the `proposal.md` file.
-4. Commit all changes with clear commit messages
-5. Submit the repository URL via Brightspace if part of an assignment, or send it to me via email or discord message if you are undertaking this for extra credit.
-6. **Do not get started on this project until your proposal has been approved!**
+Install Docker Compose
 
-> Proposals are evaluated on clarity, feasibility, technical understanding, and planning.  While ambition is certainly a factor you need to demonstrate you have the understanding and capacity to complete the project!
+Launch the bot from the folder it resides with the command: docker compose up -d (-d will launch it as a background process)
 
-## Notes
-- This proposal is considered a *living document* until approval
-- Once approved, scope changes require instructor review as while this readme SHOULD be updated your proposal will live with your final repository in perpetuity!
+Please reference the user guide and installation instructions for more details.
+
+
