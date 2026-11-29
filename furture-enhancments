@@ -1,0 +1,2 @@
+Incorporate a dictionary module for misspelled words
+Have a module that compares the misspelled word to the customprofanity.txt and add the misspelled word to the list
