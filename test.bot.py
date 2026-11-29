@@ -11,23 +11,22 @@ import discord
 from discord import app_commands
 from better_profanity import profanity
 
+# opens CustomProfanity.txt created by Sebastian for additional words to block
+with open("CustomProfanity.txt", encoding="utf-8") as file:
+    custom_profanity = [
+        item.strip()
+        for line in file
+        for item in line.split(",")
+        if item.strip()
+    ]
+# adds the extra words to the filter
+profanity.add_censor_words(custom_profanity)
+
 # variable for the discord token (read from .env)
 token = os.environ["DISCORD_TOKEN"]
 
 
-
-#Reads profanity module and adds a file with the custom ban word list
-CustomPrList = '/config/CustomProfanity.txt'
-
-with open(CustomPrList, "r", encoding="utf-8") as file:
-    banlist = [
-        Prof_words.strip()
-        for Prof_words in file.read().split(",")
-        if Prof_words.strip()
-    ]
-
-profanity.load_censor_words()
-profanity.add_censor_words(banlist)
+###############***Austin Bousquet script changes below:################################
 
 # variables for discord intents expressions
 # these instruct discord on what to recieve from the api requests
@@ -126,7 +125,7 @@ async def poll(
         profanity.contains_profanity(choice) for choice in choices
     ):
         await interaction.response.send_message(
-            "Please be civil, no swearing!",
+            "Please note that swearing and discussing politics is not allowed.",
             # displays message only for the user entering the poll
             ephemeral=True,
         )
