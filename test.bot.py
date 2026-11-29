@@ -6,6 +6,7 @@
 
 
 # Dependencies
+import re
 import os
 import discord
 from discord import app_commands
@@ -26,6 +27,8 @@ profanity.add_censor_words(custom_profanity)
 token = os.environ["DISCORD_TOKEN"]
 
 
+
+
 ###############***Austin Bousquet script changes below:################################
 
 # variables for discord intents expressions
@@ -38,6 +41,49 @@ client = discord.Client(intents=intents)
 
 # variable that stores the commands from discord.py (/poll)
 tree = app_commands.CommandTree(client)
+
+# Williams Gibberish Detector Starts Here
+
+def is_gibberish(text):
+    text = text.strip().lower()
+
+    if not text:
+        return True
+
+    letters = ''.join(c for c in text if c.isalpha())
+
+    if not letters: 
+        return True
+
+    if re.search(r'(.)\1{3,}', text):
+        return True
+
+    if len(letters) / len(text) <0.5:
+        return True
+
+    if re.search(r'[bcdfghjklmnpqrstvwxyz]{5,}', text):
+        return True
+
+    if re.search(r'[aeiou]{4,}', text):
+        return True
+
+    if re.search(r'[qxz]{2,}|j{3,}', letters):
+        return True
+
+    
+    vowels = sum(c in "aeiou" for c in letters)
+    vowel_ratio = vowels / len(letters)
+
+    if len(letters) >= 8:
+            if vowel_ratio < 0.15 or vowel_ratio > 0.80:
+                return True
+
+    if re.search(r'(.{2,3})\1{2,}', text):
+        return True
+    
+    if re.search(r'qwerty|asdfgh|zxcvbn', text):
+        return True
+    return False
 
 # this class is for the buttons, vote storage, and the tally display in discord
 class PollView(discord.ui.View):
@@ -119,6 +165,12 @@ async def poll(
             "Please provide 2–10 choices, separated by commas.",
             ephemeral=True,
         )
+        return
+
+    if is_gibberish(topic) or any( is_gibberish(choice) 
+        for choice in choices):
+        await interaction.response.send_message("Please Do Not Use Gibberish, Enter Real Words.",
+        ephemeral=True,)
         return
     # using the pofanity module, this will reject the poll if it has profanity
     if profanity.contains_profanity(topic) or any(
