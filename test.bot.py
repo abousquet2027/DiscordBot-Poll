@@ -44,46 +44,64 @@ tree = app_commands.CommandTree(client)
 
 # Williams Gibberish Detector Starts Here
 
+
+# defining the gibberish detector
 def is_gibberish(text):
     text = text.strip().lower()
 
+# check if text is empty or exists
     if not text:
         return True
 
+# separating out the letters from the rest
     letters = ''.join(c for c in text if c.isalpha())
 
+# if no letters, it is gibberish
     if not letters: 
         return True
 
+# checks if any letter is repeated for times in a row
     if re.search(r'(.)\1{3,}', text):
         return True
 
+# check if input is more than 50% letters or symbols
+# do we want this, may harm options?
     if len(letters) / len(text) <0.5:
         return True
-
+    
+# checks if more than 5 consonants in a row
     if re.search(r'[bcdfghjklmnpqrstvwxyz]{5,}', text):
         return True
 
+# checks if more than 4 vowels in a row
     if re.search(r'[aeiou]{4,}', text):
         return True
 
+# checks for excessive amounts of uncommon letters such as 2 x in a row or 3 j
     if re.search(r'[qxz]{2,}|j{3,}', letters):
         return True
 
-    
+    # counting vowels out of the input
     vowels = sum(c in "aeiou" for c in letters)
     vowel_ratio = vowels / len(letters)
 
+    # if the word is longer than 8 letters a vowel check is performed
+    # this protects words like "a" from being denied due to a 100% ratio
     if len(letters) >= 8:
             if vowel_ratio < 0.15 or vowel_ratio > 0.80:
                 return True
 
+    # repetition is of letter combos is denied since keyboard 
+    #spamming can result in things like asdasdasdasd etc.
     if re.search(r'(.{2,3})\1{2,}', text):
         return True
-    
+
+    # finally check for keyboard swiping down rows
     if re.search(r'qwerty|asdfgh|zxcvbn', text):
         return True
     return False
+
+# William's gibberish detector code ends here 
 
 # this class is for the buttons, vote storage, and the tally display in discord
 class PollView(discord.ui.View):
@@ -166,7 +184,7 @@ async def poll(
             ephemeral=True,
         )
         return
-
+# William codes the is_gibberish into the bot, if it's true it prints this message only to the user who did it
     if is_gibberish(topic) or any( is_gibberish(choice) 
         for choice in choices):
         await interaction.response.send_message("Please Do Not Use Gibberish, Enter Real Words.",
