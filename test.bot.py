@@ -99,6 +99,8 @@ class PollView(discord.ui.View):
     def __init__(self, options: list[str], duration: int):
         # this is defining how long the poll will be open
         super().__init__(timeout=duration)
+        # this stores the topic chosen as a variable 
+        self.topic = topic
         # this is for holding the poll choices open in the view
         self.options = options
         # this is storing each voters options
@@ -149,7 +151,7 @@ class PollView(discord.ui.View):
         # message shown with final results
         if self.message is not None:
             await self.message.edit(
-                content="**Poll is now closed!**\n" + "\n".join(results),
+                content="**The Poll: "{self.topic}" is now closed!**\n" + "\n".join(results),
                 view=self,
             )
 
@@ -192,7 +194,7 @@ async def poll(
         )
         return
     # starts the poll and the timer
-    view = PollView(choices, duration)
+    view = PollView(topic, choices, duration)
     # message when a poll starts
     await interaction.response.send_message(
         f"Welcome to Polly the Polling Bot!"
