@@ -96,7 +96,7 @@ def is_gibberish(text):
 
 # this class is for the buttons, vote storage, and the tally display in discord
 class PollView(discord.ui.View):
-    def __init__(self, options: list[str], duration: int):
+    def __init__(self, topic: str, options: list[str], duration: int):
         # this is defining how long the poll will be open
         super().__init__(timeout=duration)
         # this stores the topic chosen as a variable 
@@ -151,7 +151,7 @@ class PollView(discord.ui.View):
         # message shown with final results
         if self.message is not None:
             await self.message.edit(
-                content="**The Poll: "{self.topic}" is now closed!**\n" + "\n".join(results),
+                content=f'**The Poll: "{self.topic}" is now closed!**\n' + "\n".join(results),
                 view=self,
             )
 
