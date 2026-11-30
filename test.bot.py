@@ -74,7 +74,7 @@ def is_gibberish(text):
 
     # counting vowels out of the input
     vowels = sum(c in "aeiou" for c in letters)
-    vowel_ratio = vowels / len(letters)
+    vowel_ratio = vowels / len(text)
 
     # if the word is longer than 8 letters a vowel check is performed
     # this protects words like "a" from being denied due to a 100% ratio
