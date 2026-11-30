@@ -56,17 +56,8 @@ def is_gibberish(text):
 # separating out the letters from the rest
     letters = ''.join(c for c in text if c.isalpha())
 
-# if no letters, it is gibberish
-    if not letters: 
-        return True
-
 # checks if any letter is repeated for times in a row
     if re.search(r'(.)\1{3,}', text):
-        return True
-
-# check if input is more than 50% letters or symbols
-# do we want this, may harm options?
-    if len(letters) / len(text) <0.5:
         return True
     
 # checks if more than 5 consonants in a row
