@@ -4,7 +4,7 @@ Refer to the Usage_Guide.md and Installation Instructions for more information.
 
 Installation Instructions
 
-Instructions for discord setup:
+******Instructions for discord setup:******
 
 Step 1. You will need to have access to the administrative privileges to the server and have access to the developer portal of discord. Go to the developer portal of discord 
 https://discord.com/developers/home
@@ -37,7 +37,7 @@ Step 14. In the folder for the bot edit the script with either notepad on Window
 
 Step 15. Following the Docker installation instructions, build and launch the bot container.
 
-Bot installation on computer/server running the bot:
+*******Bot installation on computer/server running the bot:******
 
 Software Requirements: Linux 26.10 Operating System or Windows 11 with WSL installed
 Docker Compose installed
