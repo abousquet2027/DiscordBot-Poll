@@ -1,0 +1,9 @@
+services:
+  test.bot:
+  # builds the dockerfile in the directory
+    build: .
+    # loads the environment variables (the token id)
+    env_file:
+     - .env
+    # image will restart automatically unless manually started
+    restart: unless-stopped
