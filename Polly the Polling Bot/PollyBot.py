@@ -94,6 +94,7 @@ def is_gibberish(text):
 
 # William's gibberish detector code ends here 
 
+# Austins updated code continues here...
 # this class is for the buttons, vote storage, and the tally display in discord
 class PollView(discord.ui.View):
     def __init__(self, topic: str, options: list[str], duration: int):
@@ -228,13 +229,14 @@ async def on_ready():
 print("running the update poll bot file", flush=True)
 client.run(token)
 
+# Austins code ends here.
 ############################################################################################
 
 
 
 
 
-
+# Sebastians code starts below
 
 # # This is the python placeholder file for the script for the bot.
 
