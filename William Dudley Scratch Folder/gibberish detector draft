@@ -1,0 +1,60 @@
+import re
+# defining th egibberihs detector
+def is_gibberish(text):
+    text = text.strip().lower()
+
+  # if empty returns as gibberish
+    if not text:
+        return True
+
+    letters = ''.join(c for c in text if c.isalpha())
+# might want to get rid of this, so numbers are allowed?
+    if not letters: 
+        return True
+
+
+    if re.search(r'(.)\1{3,}', text):
+        return True
+
+# if less than half the text is letters it is gibberish, maybe get rid of this if the letters area is gone
+    if len(letters) / len(text) <0.5:
+        return True
+
+   
+# more than 4 consonants in a row check
+    if re.search(r'[bcdfghjklmnpqrstvwxyz]{4,}', text):
+        return True
+
+  # more than 4 vowels ina  row check
+    if re.search(r'[aeiou]{4,}', text):
+        return True
+
+  # rare letter exessive use check
+    if re.search(r'[qxz]{2,}|j{3,}', letters):
+        return True
+
+    # identify vowels and check if more or less than a range of vowels.
+    vowels = sum(c in "aeiou" for c in letters)
+    vowel_ratio = vowels / len(letters)
+
+    if len(letters) >= 8:
+            if vowel_ratio < 0.15 or vowel_ratio > 0.80:
+                return True
+
+    
+    
+    if re.search(r'(.{2,3})\1{2,}', text):
+        return True
+
+  # keyboard line typing check
+    if re.search(r'qwerty|asdfgh|zxcvbn', text):
+        return True
+    return False
+
+user_input = input("Enter text: ")
+
+if is_gibberish(user_input):
+    print("No Gibberish Allowed!")
+
+else:
+    print("input accepted")
