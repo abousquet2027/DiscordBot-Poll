@@ -213,8 +213,9 @@ async def poll(
 async def on_ready():
     # displayed for logs for discord and starting the /poll command
     print(f"Logged in as {client.user}; starting command sync")
-    # server id variable (change for different server!)
-    guild = discord.Object(id=1562832368472170536)
+    #********* server id variable (change for different server!)********
+    guild = discord.Object(id=PUT YOUR DISCORD SERVER ID HERE)
+    #*******************************************************************
     # copies the above commands into the discord server
     tree.copy_global_to(guild=guild)
 
